@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emirhan — Karanlığın İçindeki Ben</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#05070d;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ARKA PLAN */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0,255,170,.10), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(120,0,255,.12), transparent 30%),
+        radial-gradient(circle at 50% 80%, rgba(0,150,255,.08), transparent 35%);
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    opacity:.12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:40px 40px;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:20;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 7%;
+
+    background:rgba(5,7,13,.65);
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#00ffc3;
+}
+
+nav a{
+    color:#aaa;
+    text-decoration:none;
+    margin-left:22px;
+    font-size:13px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00ffc3;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    padding:100px 20px 50px;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 16px;
+    border:1px solid rgba(0,255,195,.4);
+    border-radius:999px;
+
+    color:#00ffc3;
+    font-size:12px;
+    letter-spacing:2px;
+
+    background:rgba(0,255,195,.05);
+    box-shadow:0 0 25px rgba(0,255,195,.08);
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        box-shadow:0 0 35px rgba(0,255,195,.25);
+    }
+}
+
+h1{
+    margin-top:25px;
+
+    font-size:clamp(55px,12vw,125px);
+    line-height:.85;
+
+    font-weight:1000;
+    letter-spacing:-6px;
+
+    background:linear-gradient(
+        120deg,
+        #fff,
+        #8affea,
+        #00ffc3,
+        #fff
+    );
+
+    -webkit-background-clip:text;
+    color:transparent;
+
+    text-shadow:
+        0 0 40px rgba(0,255,195,.15);
+}
+
+.subtitle{
+    margin-top:25px;
+    color:#a9adb8;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.subtitle strong{
+    color:#fff;
+}
+
+/* BUTON */
+.btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:14px 25px;
+
+    border:1px solid #00ffc3;
+    border-radius:8px;
+
+    color:#00ffc3;
+    text-decoration:none;
+
+    font-weight:bold;
+    letter-spacing:1px;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#00ffc3;
+    color:#05070d;
+    box-shadow:0 0 35px rgba(0,255,195,.4);
+    transform:translateY(-3px);
+}
+
+/* SECTION */
+section{
+    padding:100px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title span{
+    color:#00ffc3;
+    font-size:12px;
+    letter-spacing:4px;
+}
+
+.section-title h2{
+    margin-top:10px;
+    font-size:40px;
+}
+
+/* ABOUT */
+.about{
+    max-width:1000px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    padding:30px;
+
+    background:rgba(255,255,255,.035);
+
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+
+    backdrop-filter:blur(12px);
+
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(0,255,195,.4);
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+.card h3{
+    color:#00ffc3;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#aaa;
+    line-height:1.8;
+}
+
+/* STATS */
+.stats{
+    max-width:1000px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat{
+    text-align:center;
+    padding:25px 10px;
+
+    background:rgba(255,255,255,.035);
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:15px;
+}
+
+.stat-number{
+    font-size:32px;
+    font-weight:900;
+    color:#00ffc3;
+}
+
+.stat-label{
+    margin-top:7px;
+    color:#888;
+    font-size:12px;
+}
+
+/* INTERESTS */
+.interests{
+    max-width:1100px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.interest{
+    min-height:180px;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.015)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    position:relative;
+    overflow:hidden;
+
+    transition:.4s;
+}
+
+.interest:hover{
+    transform:scale(1.03);
+    border-color:#00ffc3;
+}
+
+.interest::after{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    right:-40px;
+    bottom:-40px;
+
+    background:#00ffc3;
+    filter:blur(60px);
+    opacity:.15;
+}
+
+.icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.interest h3{
+    margin-bottom:10px;
+}
+
+.interest p{
+    color:#999;
+    line-height:1.6;
+}
+
+/* LIFE PHILOSOPHY */
+.philosophy{
+    max-width:900px;
+    margin:auto;
+
+    text-align:center;
+
+    padding:60px 25px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.philosophy .quote{
+    font-size:clamp(28px,5vw,55px);
+    font-weight:900;
+    line-height:1.1;
+
+    background:linear-gradient(120deg,#fff,#00ffc3);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.philosophy p{
+    margin-top:25px;
+    color:#777;
+}
+
+/* SKILLS */
+.skills{
+    max-width:900px;
+    margin:auto;
+}
+
+.skill{
+    margin-bottom:25px;
+}
+
+.skill-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    color:#aaa;
+    font-size:13px;
+}
+
+.bar{
+    height:8px;
+    background:#151923;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    width:0;
+
+    background:linear-gradient(90deg,#00ffc3,#6affea);
+
+    box-shadow:0 0 20px rgba(0,255,195,.5);
+
+    transition:2s;
+}
+
+/* FOOTER */
+footer{
+    padding:60px 20px;
+    text-align:center;
+    color:#555;
+
+    border-top:1px solid rgba(255,255,255,.06);
+}
+
+footer strong{
+    color:#00ffc3;
+}
+
+/* MOBİL */
+@media(max-width:800px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    nav a{
+        display:none;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .interests{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:75px 5%;
+    }
+
+    h1{
+        letter-spacing:-3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        EMİR<span>HAN</span>
+    </div>
+
+    <div>
+        <a href="#about">Ben</a>
+        <a href="#interests">İlgi Alanlarım</a>
+        <a href="#life">Felsefe</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+    SYSTEM ONLINE • EMİRHAN
+</div>
+
+<h1>EMİRHAN</h1>
+
+<p class="subtitle">
+    Kendi yolunu çizen, teknolojiyle oynayan,
+    oyunlarda rekabeti seven ve hayatı fazla ciddiye almadan
+    <strong>ciddiye almayı bilen</strong> biri.
+</p>
+
+<a class="btn" href="#about">
+    BENİ TANIMAYA BAŞLA ↓
+</a>
+
+</div>
+
+</header>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="section-title">
+    <span>WHO AM I?</span>
+    <h2>Ben Kimim?</h2>
+</div>
+
+<div class="about">
+
+<div class="card">
+<h3>🧠 Zihin</h3>
+
+<p>
+Merak ettiğim bir şeyi yüzeysel bırakmayı sevmem.
+Bir sistemin nasıl çalıştığını anlamak,
+kurcalamak ve kendi yöntemimi geliştirmek hoşuma gider.
+</p>
+</div>
+
+
+<div class="card">
+<h3>⚡ Karakter</h3>
+
+<p>
+Bazen sakin, bazen fazlasıyla hırslı.
+Kaybetmeyi sevmem ama asıl mesele benim için
+her seferinde biraz daha iyi hale gelmek.
+</p>
+</div>
+
+
+<div class="card">
+<h3>💻 Teknoloji</h3>
+
+<p>
+HTML, Java, Android, oyunlar, simülasyonlar ve
+yeni teknolojilerle uğraşmak benim için sadece
+bir uğraş değil; merakın devamı.
+</p>
+</div>
+
+
+<div class="card">
+<h3>🏍️ Motor Tutkusu</h3>
+
+<p>
+Motor benim için sadece bir araç değil.
+Özgürlük, hız ve kontrol hissinin birleşimi.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section>
+
+<div class="section-title">
+    <span>PROFILE DATA</span>
+    <h2>Benim Dünyam</h2>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-number">20</div>
+<div class="stat-label">YAŞ</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">177</div>
+<div class="stat-label">CM</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">∞</div>
+<div class="stat-label">MERAK</div>
+</div>
+
+<div class="stat">
+<div class="stat-number">24/7</div>
+<div class="stat-label">GAMING MODE</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INTERESTS -->
+
+<section id="interests">
+
+<div class="section-title">
+    <span>MY WORLD</span>
+    <h2>Sevdiklerim</h2>
+</div>
+
+<div class="interests">
+
+<div class="interest">
+<div class="icon">🎮</div>
+<h3>Gaming</h3>
+
+<p>
+PUBG Mobile, Valorant ve rekabetçi oyunlar.
+Refleks, strateji ve o “bir el daha” hissi.
+</p>
+</div>
+
+
+<div class="interest">
+<div class="icon">🏍️</div>
+<h3>Motorlar</h3>
+
+<p>
+Motor tutkusu. Hız, mekanik, özgürlük
+ve asfaltın verdiği o farklı his.
+</p>
+</div>
+
+
+<div class="interest">
+<div class="icon">⚔️</div>
+<h3>Anime</h3>
+
+<p>
+Attack on Titan, Mikasa, Levi, Eren,
+Solo Leveling ve güçlü karakterlerin dünyası.
+</p>
+</div>
+
+
+<div class="interest">
+<div class="icon">💻</div>
+<h3>Kodlama</h3>
+
+<p>
+HTML'den Android projelerine,
+arayüzlerden simülasyonlara kadar
+sistemin arkasındaki mantığı keşfetmek.
+</p>
+</div>
+
+
+<div class="interest">
+<div class="icon">🔥</div>
+<h3>Gelişim</h3>
+
+<p>
+Fiziksel ve zihinsel olarak daha iyi bir versiyonuma
+ulaşmak. Bugünkü halimle yarınki halim aynı olmasın.
+</p>
+</div>
+
+
+<div class="interest">
+<div class="icon">🕶️</div>
+<h3>Kendi Yolum</h3>
+
+<p>
+Başkalarının çizdiği yolu takip etmek yerine
+kendi sistemimi kurmayı tercih ederim.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PHILOSOPHY -->
+
+<section id="life">
+
+<div class="section-title">
+    <span>MY PHILOSOPHY</span>
+    <h2>Hayata Bakış</h2>
+</div>
+
+<div class="philosophy">
+
+<div class="quote">
+“Memento Mori.”
+</div>
+
+<p>
+Fani olduğunu hatırla.
+Zaman sınırlıysa, yaşadığın hayat sana ait olmalı.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section>
+
+<div class="section-title">
+    <span>SKILL TREE</span>
+    <h2>Yetenek Ağacı</h2>
+</div>
+
+<div class="skills">
+
+<div class="skill">
+<div class="skill-top">
+<span>Gaming</span>
+<span>90%</span>
+</div>
+
+<div class="bar">
+<div class="progress" data-width="90%"></div>
+</div>
+</div>
+
+
+<div class="skill">
+<div class="skill-top">
+<span>Teknoloji</span>
+<span>85%</span>
+</div>
+
+<div class="bar">
+<div class="progress" data-width="85%"></div>
+</div>
+</div>
+
+
+<div class="skill">
+<div class="skill-top">
+<span>Merak</span>
+<span>99%</span>
+</div>
+
+<div class="bar">
+<div class="progress" data-width="99%"></div>
+</div>
+</div>
+
+
+<div class="skill">
+<div class="skill-top">
+<span>Azim</span>
+<span>92%</span>
+</div>
+
+<div class="bar">
+<div class="progress" data-width="92%"></div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>
+© 2026 <strong>EMİRHAN</strong>
+</p>
+
+<p style="margin-top:10px;">
+Kendi hikâyemi kendim yazıyorum.
+</p>
+
+</footer>
+
+
+<script>
+
+/* YETENEK BARLARINI ANİMASYONLU DOLDUR */
+
+const bars = document.querySelectorAll(".progress");
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.width =
+entry.target.dataset.width;
+
+}
+
+});
+
+},{
+threshold:.5
+});
+
+bars.forEach(bar=>observer.observe(bar));
+
+
+/* MOUSE PARILTISI */
+
+document.addEventListener("mousemove",(e)=>{
+
+const x = e.clientX;
+const y = e.clientY;
+
+document.body.style.background =
+`radial-gradient(
+circle 250px at ${x}px ${y}px,
+rgba(0,255,195,.035),
+transparent 70%
+),
+#05070d`;
+
+});
+
+</script>
+
+</body>
+</html>
